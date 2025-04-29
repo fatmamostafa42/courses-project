@@ -8,11 +8,11 @@ const App = () => {
   const routes = createBrowserRouter([
     {
       path: "/",
-      element: <AuthLayout />,
+      Component: AuthLayout,
       children: [
         {
           path: "",
-          element: <Login />,
+          Component: Login ,
         },
         { path: "register", element: <Register /> },
       ],
