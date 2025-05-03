@@ -1,13 +1,13 @@
 import React from "react";
 import useLogin from "../../../hooks/useLogin";
-import Input from "../../../SharedModule/components/Form/Input/Input";
+import Input from "../../../../Ui/components/Input/Input";
+import Header from "../../../../Ui/components/Header/Header";
+import Links from "../../../../Ui/components/Links/Links";
+import Button from "../../../../Ui/components/Button/Button";
 
 const Login = () => {
-  const { handleSubmit, isDirty, isValid, onSubmit, register,errors } =
+  const { handleSubmit, isDirty, isValid, onSubmit, register, errors } =
     useLogin();
-
-
-  
 
   return (
     <section className="bg-gray-50 dark:bg-gray-900">
@@ -25,9 +25,7 @@ const Login = () => {
         </a>
         <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
           <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
-              Sign in to your account
-            </h1>
+            <Header title={"Sign in to your account"} />
             <form
               className="space-y-4 md:space-y-6"
               onSubmit={handleSubmit(onSubmit)}
@@ -44,21 +42,10 @@ const Login = () => {
                 register={register}
                 errors={errors}
               />
-             
-              <button
-                type="submit"
-                className="w-full text-white bg-red-700 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-              >
-                Sign in
-              </button>
+              <Button type={"submit"} buttonTitle={"sign in"} />
               <p className="text-sm font-light text-gray-500 dark:text-gray-400">
                 Don’t have an account yet?{" "}
-                <a
-                  href="#"
-                  className="font-medium text-primary-600 hover:underline dark:text-primary-500"
-                >
-                  Sign up
-                </a>
+                <Links to={"/register"} link={"Sign up"} />
               </p>
             </form>
           </div>
