@@ -1,10 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
+import SideBar from "../SideBar/SideBar";
+import Header from "../Header/Header";
 
 const AdminLayout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <div>
-      <Outlet />
+      <div className="flex h-screen bg-gray-100">
+        <SideBar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <div className="flex flex-col flex-1 overflow-hidden">
+          <Header onMenuClick={() => setSidebarOpen(true)} />
+          <Outlet />
+        </div>
+      </div>
     </div>
   );
 };
