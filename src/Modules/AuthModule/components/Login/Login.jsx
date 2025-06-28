@@ -31,7 +31,7 @@ const Login = () => {
               onSubmit={handleSubmit(onSubmit)}
             >
               <Input
-                label={"username"}
+                label={"email"}
                 message={"Email is required"}
                 register={register}
                 errors={errors}

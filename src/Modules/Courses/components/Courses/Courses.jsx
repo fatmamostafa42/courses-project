@@ -2,16 +2,44 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import useGetData from "../../../hooks/useGetData";
 import { useNavigate } from "react-router-dom";
+import { use } from "react";
 
 const Courses = () => {
+  const dataWithTabs = [
+    {
+      tab: "FrontEnd",
+      data: [{ title: "javaScript" }, { title: "React" }],
+    },
+    {
+      tab: "BackEnd",
+      data: [{ title: "Express" }, { title: "NodeJs" }],
+    },
+  ];
   const navigate = useNavigate();
-  const { data } = useGetData(
-    "https://e-commerce-api-kmhw.vercel.app/api/products?page=2"
-  );
+  const { data } = useGetData("http://localhost:1337/api/courses");
 
   const goToAddCourses = () => {
     navigate("/admin/add-courses");
   };
+
+  const [dataShowed,setDataShowed]=useState([])
+
+  const showData = (course) => {
+    console.log(course.tab);
+    const filteredData = dataWithTabs.filter(
+      (courseData) => courseData.tab === course.tab
+    );
+    setDataShowed(filteredData[0].data);
+  };
+
+  useEffect(()=>{
+    const intialData = dataWithTabs.filter(
+      (courseData) => courseData.tab === "FrontEnd"
+    );
+    console.log(intialData[0].data);
+    setDataShowed(intialData[0].data);
+    
+  },[])
 
   return (
     <div className="overflow-x-auto p-4">
@@ -24,6 +52,11 @@ const Courses = () => {
           + Add Course
         </button>
       </div>
+      {dataWithTabs.map((course, index) => (
+        <div key={index} className="bg-amber-600 flex">
+          <div onClick={() => showData(course)}>{course.tab}</div>
+        </div>
+      ))}
       <div className="bg-white shadow-lg rounded-xl overflow-hidden">
         <table className="min-w-full text-sm text-left text-gray-700">
           <thead className="bg-gray-100 text-xs uppercase text-gray-600">
@@ -36,10 +69,10 @@ const Courses = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            {data.map((product, index) => (
+            {dataShowed.map((product, index) => (
               <tr key={index} className="hover:bg-gray-50 transition">
-                <td className="px-6 py-4">{product.name}</td>
-                <td className="px-6 py-4">{product.category}</td>
+                <td className="px-6 py-4">{product.title}</td>
+                <td className="px-6 py-4">{product.catgeory}</td>
                 <td className="px-6 py-4">${product.price}</td>
                 <td className="px-6 py-4">{product.stock}</td>
                 <td className="px-6 py-4 text-center space-x-2">

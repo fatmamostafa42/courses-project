@@ -7,6 +7,7 @@ import AdminLayout from "./Modules/SharedModule/components/AdminLayout/AdminLayo
 import Courses from "./Modules/Courses/components/Courses/Courses";
 import Dashbaord from "./Modules/Dashboard/Dashbaord";
 import AddCourses from "./Modules/Courses/components/AddCourses/AddCourses";
+import { ToastContainer, toast } from "react-toastify";
 
 const App = () => {
   const routes = createBrowserRouter([
@@ -34,6 +35,7 @@ const App = () => {
   return (
     <div>
       <RouterProvider router={routes} />
+      <ToastContainer/>
     </div>
   );
 };
