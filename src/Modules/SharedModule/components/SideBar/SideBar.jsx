@@ -22,7 +22,7 @@ const SideBar = ({ isOpen, onClose }) => {
           Home
         </a>
         <a
-          href="#"
+          href="/admin/courses"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
         >
           My Courses
