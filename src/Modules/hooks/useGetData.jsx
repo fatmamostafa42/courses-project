@@ -22,7 +22,7 @@ const useGetData = (url) => {
     getAllData();
   }, []);
   return {
-    data,
+    dataِ
   };
 };
 
