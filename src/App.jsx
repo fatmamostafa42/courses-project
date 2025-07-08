@@ -7,6 +7,8 @@ import AdminLayout from "./Modules/SharedModule/components/AdminLayout/AdminLayo
 import Courses from "./Modules/Courses/components/Courses/Courses";
 import Dashbaord from "./Modules/Dashboard/Dashbaord";
 import AddCourses from "./Modules/Courses/components/AddCourses/AddCourses";
+import ResetPass from "./Modules/AuthModule/components/ResetPass/ResetPass";
+import { ToastContainer } from "react-toastify";
 
 const App = () => {
   const routes = createBrowserRouter([
@@ -19,6 +21,8 @@ const App = () => {
           Component: Login,
         },
         { path: "register", element: <Register /> },
+        { path: "resetpassword", element: <ResetPass /> },
+
       ],
     },
     {
@@ -32,9 +36,10 @@ const App = () => {
     },
   ]);
   return (
-    <div>
+    <>
       <RouterProvider router={routes} />
-    </div>
+      <ToastContainer/>
+    </>
   );
 };
 

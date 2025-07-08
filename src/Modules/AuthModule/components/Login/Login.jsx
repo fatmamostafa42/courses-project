@@ -6,8 +6,7 @@ import Links from "../../../../Ui/components/Links/Links";
 import Button from "../../../../Ui/components/Button/Button";
 
 const Login = () => {
-  const { handleSubmit, isDirty, isValid, onSubmit, register, errors } =
-    useLogin();
+  const { handleSubmit, onSubmit, register, errors } = useLogin();
 
   return (
     <section className="bg-gray-50 dark:bg-gray-900">
@@ -30,18 +29,38 @@ const Login = () => {
               className="space-y-4 md:space-y-6"
               onSubmit={handleSubmit(onSubmit)}
             >
+              
               <Input
-                label={"username"}
-                message={"Email is required"}
+                name="email"
+                type="email"
+                placeholder="Enter your email"
                 register={register}
+                validation={{
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: "Please enter a valid email address",
+                  },
+                }}
                 errors={errors}
               />
               <Input
-                label={"password"}
-                message={"password is required"}
+                name="password"
+                type="password"
+                placeholder="Enter your password"
                 register={register}
+                validation={{
+                  required: "Password is required",
+                  pattern: {
+                    value:
+                      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                    message:
+                      "Password must be at least 8 characters and include uppercase, lowercase, number, and special character",
+                  },
+                }}
                 errors={errors}
               />
+              
               <Button type={"submit"} buttonTitle={"sign in"} />
               <p className="text-sm font-light text-gray-500 dark:text-gray-400">
                 Don’t have an account yet?{" "}
