@@ -35,7 +35,7 @@ const App = () => {
   return (
     <div>
       <RouterProvider router={routes} />
-      <ToastContainer/>
+      <ToastContainer />
     </div>
   );
 };
