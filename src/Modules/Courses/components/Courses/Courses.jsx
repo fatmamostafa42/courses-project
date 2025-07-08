@@ -16,11 +16,14 @@ const Courses = () => {
     },
   ];
   const navigate = useNavigate();
+
   const { data } = useGetData("http://localhost:1337/api/courses");
+
 
   const goToAddCourses = () => {
     navigate("/admin/add-courses");
   };
+
 
   const [dataShowed,setDataShowed]=useState([])
 
@@ -40,6 +43,9 @@ const Courses = () => {
     setDataShowed(intialData[0].data);
     
   },[])
+
+  console.log(data);
+  
 
   return (
     <div className="overflow-x-auto p-4">
