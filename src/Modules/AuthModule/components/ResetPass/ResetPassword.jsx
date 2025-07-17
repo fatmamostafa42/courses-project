@@ -3,10 +3,15 @@ import { useForm } from "react-hook-form";
 import Button from "../../../../Ui/components/Button/Button";
 import Input from "../../../../Ui/components/Input/Input";
 import axios from "axios";
-import { showError, showSuccess } from "../../../../utility/Toast";
 import Header from "../../../../Ui/components/Header/Header";
+import {
+  ConfirmPasswordValidation,
+  OtpValidation,
+  PasswordValidation,
+} from "../../../../utils/ValidationRules";
+import toastifiaction from "../../../../utils/tostifiaction";
 
-const ResetPass = () => {
+const ResetPassword = () => {
   const {
     register,
     handleSubmit,
@@ -16,7 +21,6 @@ const ResetPass = () => {
   } = useForm({
     mode: "all",
   });
-
 
   // const submit = (data) => {
   //   console.log("Reset Password With : ", data);
@@ -37,13 +41,13 @@ const ResetPass = () => {
       );
       console.log(response.data);
 
-      showSuccess("✅ Password reset successful!");
+      toastifiaction("✅ Password reset successful!", "green");
       reset();
     } catch (error) {
       const message =
         error.response?.data?.error?.message ||
         "Something went wrong. Please try again.";
-      showError(`❌ ${message}`);
+      toastifiaction(`❌ ${message}`, "red");
     } finally {
       setLoading(false);
     }
@@ -69,13 +73,7 @@ const ResetPass = () => {
                     type="text"
                     placeholder="OTP"
                     register={register}
-                    validation={{
-                      required: "OTP Code is required",
-                      pattern: {
-                        value: /^\d{8}$/,
-                        message: "OTP must be exactly 8 digits",
-                      },
-                    }}
+                    validation={OtpValidation}
                     errors={errors}
                   />
                   <Input
@@ -83,15 +81,7 @@ const ResetPass = () => {
                     type="password"
                     placeholder="New Password"
                     register={register}
-                    validation={{
-                      required: "Password is required",
-                      pattern: {
-                        value:
-                          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-                        message:
-                          "Password must be at least 8 characters and include uppercase, lowercase, number, and special character",
-                      },
-                    }}
+                    validation={PasswordValidation}
                     errors={errors}
                   />
                   <Input
@@ -99,12 +89,7 @@ const ResetPass = () => {
                     type="password"
                     placeholder=" Confirm New Password"
                     register={register}
-                    validation={{
-                      required: "Please confirm your password",
-                      validate: (value) =>
-                        value === getValues("password") ||
-                        "Passwords do not match",
-                    }}
+                    validation={ConfirmPasswordValidation(getValues)}
                     errors={errors}
                   />
 
@@ -131,4 +116,4 @@ const ResetPass = () => {
     </div>
   );
 };
-export default ResetPass;
+export default ResetPassword;
