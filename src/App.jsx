@@ -8,18 +8,18 @@ import Courses from "./Modules/Courses/components/Courses/Courses";
 import Dashbaord from "./Modules/Dashboard/Dashbaord";
 import AddCourses from "./Modules/Courses/components/AddCourses/AddCourses";
 import { ToastContainer, toast } from "react-toastify";
-import ForgotPassword from "./Modules/AuthModule/components/ForgetPass/ForgetPass";
 import ForgetPassword from "./Modules/AuthModule/components/ForgetPass/ForgetPass";
+import ProtectedRoute from "./Modules/SharedModule/components/ProtectedRoute/ProtectedRoute";
 
 const App = () => {
   const routes = createBrowserRouter([
     {
       path: "/",
-      Component: AuthLayout,
+      element: <AuthLayout />,
       children: [
         {
           path: "",
-          Component: Login,
+          element: <Login />,
         },
         { path: "register", element: <Register /> },
         { path: "forget-password", element: <ForgetPassword /> },
@@ -27,7 +27,12 @@ const App = () => {
     },
     {
       path: "/admin",
-      Component: AdminLayout,
+
+      element: (
+        <ProtectedRoute>
+          <AdminLayout />
+        </ProtectedRoute>
+      ),
       children: [
         { path: "courses", element: <Courses /> },
         { path: "add-courses", element: <AddCourses /> },
