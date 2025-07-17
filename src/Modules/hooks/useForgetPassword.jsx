@@ -1,26 +1,31 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
+
+import { useNavigate } from 'react-router-dom';
 const useForgetPassword = () => {
+  const navigate=useNavigate();
+
     const {
         handleSubmit,
         register,
         formState: { errors, isDirty, isValid },
       } = useForm({
-        mode: "onBlur",
+
+        mode: "all",
       });
       const onSubmit = (data) => {
         console.log("Email to reset:", data.email);
+        navigate("/resetpassword")
+
     };
-    const pattern={
-        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-        message:
-          "Please enter a valid email! ",
-      }
+    
+
     return {
         handleSubmit,
         register,
         errors,
-        pattern,
+
+
         isDirty,
         isValid,
         onSubmit,

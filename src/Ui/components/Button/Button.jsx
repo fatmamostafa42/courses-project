@@ -1,14 +1,14 @@
-import React from 'react'
+import React from "react";
 
-const Button = ({type,buttonTitle}) => {
+const Button = ({ type, buttonTitle }) => {
   return (
     <button
       type={type}
-      className="w-full text-white bg-red-700 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+      className="mt-5 tracking-wide font-semibold bg-indigo-500 text-gray-100 w-full py-4 rounded-lg hover:bg-indigo-700 transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none"
     >
-      {buttonTitle}
+      <span className="ml-3">{buttonTitle}</span>
     </button>
   );
-}
+};
 
-export default Button
+export default Button;

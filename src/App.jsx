@@ -7,8 +7,12 @@ import AdminLayout from "./Modules/SharedModule/components/AdminLayout/AdminLayo
 import Courses from "./Modules/Courses/components/Courses/Courses";
 import Dashbaord from "./Modules/Dashboard/Dashbaord";
 import AddCourses from "./Modules/Courses/components/AddCourses/AddCourses";
-import { ToastContainer, toast } from "react-toastify";
+import ResetPassword from "./Modules/AuthModule/components/ResetPass/ResetPassword";
 import ForgetPassword from "./Modules/AuthModule/components/ForgetPass/ForgetPass";
+import ChangePassword from "./Modules/AuthModule/components/ChangePass/ChangePassword";
+import { ToastContainer, toast } from "react-toastify";
+
+
 
 
 
@@ -16,19 +20,23 @@ const App = () => {
   const routes = createBrowserRouter([
     {
       path: "/",
-      Component: AuthLayout,
+      element: <AuthLayout/>,
       children: [
         {
           path: "",
-          Component: Login,
+          element: <Login/>,
         },
         { path: "register", element: <Register /> },
-        { path: "forget-password", element: <ForgetPassword /> },
+        { path: "resetpassword", element: <ResetPassword /> },
+        { path: "forgetpassword", element: <ForgetPassword /> },
+        { path: "changepassword", element: <ChangePassword /> },
+
+
       ],
     },
     {
       path: "/admin",
-      Component: AdminLayout,
+      element: <AdminLayout/>,
       children: [
         { path: "courses", element: <Courses /> },
         { path: "add-courses", element: <AddCourses /> },
@@ -41,10 +49,10 @@ const App = () => {
   return (
     <div>
       <RouterProvider router={routes} />
-
-          <ToastContainer/>
+      <ToastContainer/>
 
     </div>
+
   );
 };
 
