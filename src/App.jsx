@@ -8,9 +8,11 @@ import Courses from "./Modules/Courses/components/Courses/Courses";
 import Dashbaord from "./Modules/Dashboard/Dashbaord";
 import AddCourses from "./Modules/Courses/components/AddCourses/AddCourses";
 import ResetPassword from "./Modules/AuthModule/components/ResetPass/ResetPassword";
-import { ToastContainer} from "react-toastify";
 import ForgetPassword from "./Modules/AuthModule/components/ForgetPass/ForgetPass";
 import ChangePassword from "./Modules/AuthModule/components/ChangePass/ChangePassword";
+import { ToastContainer, toast } from "react-toastify";
+
+
 
 
 
@@ -26,9 +28,10 @@ const App = () => {
         },
         { path: "register", element: <Register /> },
         { path: "resetpassword", element: <ResetPassword /> },
-
         { path: "forgetpassword", element: <ForgetPassword /> },
         { path: "changepassword", element: <ChangePassword /> },
+
+
       ],
     },
     {
@@ -44,10 +47,12 @@ const App = () => {
     
   ]);
   return (
-    <>
+    <div>
       <RouterProvider router={routes} />
       <ToastContainer/>
-    </>
+
+    </div>
+
   );
 };
 

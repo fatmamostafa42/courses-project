@@ -1,6 +1,7 @@
 import { toast } from "react-toastify";
 
 export default function toastifiaction(msg,color) {
+
   toast[color](msg, {
     position: "top-right",
     autoClose: 5000,

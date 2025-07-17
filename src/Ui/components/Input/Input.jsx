@@ -1,5 +1,6 @@
 import React from "react";
 
+
 const Input = ({ name, type, placeholder, register, validation, errors }) => {
   return (
     <div className="mb-4">

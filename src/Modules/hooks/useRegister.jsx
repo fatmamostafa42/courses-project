@@ -3,7 +3,9 @@ import { useForm } from "react-hook-form";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+
 import toastifiaction from "../../utils/tostifiaction.js";
+
 
 const useRegister = () => {
 
@@ -13,7 +15,9 @@ const useRegister = () => {
     register,
     formState: { errors },
     handleSubmit,
+
   } = useForm({    mode: "all",
+
 }
   );
 
@@ -28,12 +32,15 @@ const useRegister = () => {
 
       toastifiaction("Registered successfully!","green");
 
+
       navigate("/");
       console.log(response.data);
 
       
     } catch (e) {
+
       toastifiaction(e.response.data.message,"red");
+
 
       console.log(e.response.data);
     }

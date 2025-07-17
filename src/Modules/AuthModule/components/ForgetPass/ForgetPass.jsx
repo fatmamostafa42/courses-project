@@ -1,4 +1,3 @@
-
 import React from "react";
 import Input from "../../../../Ui/components/Input/Input";
 import Button from "../../../../Ui/components/Button/Button";
@@ -60,4 +59,5 @@ const ForgetPassword = () => {
 };
 
 export default ForgetPassword;
+
 
