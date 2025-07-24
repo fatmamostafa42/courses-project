@@ -2,7 +2,6 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 
 const useGetData = (url) => {
-
   const [data, setData] = useState([]);
 
   const getAllData = async () => {
@@ -11,14 +10,12 @@ const useGetData = (url) => {
       const response = await axios({
         baseURL: url,
         method: "get",
-        
       });
       const data = await response.data.data;
       console.log(data);
 
       //from useState
       setData(data);
-
     } catch (e) {
       console.log(e);
     }
@@ -29,7 +26,8 @@ const useGetData = (url) => {
   }, []);
 
   return {
-    data
+    data,
+    getAllData,
   };
 };
 

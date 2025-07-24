@@ -11,35 +11,37 @@ import ResetPassword from "./Modules/AuthModule/components/ResetPass/ResetPasswo
 import ForgetPassword from "./Modules/AuthModule/components/ForgetPass/ForgetPass";
 import ChangePassword from "./Modules/AuthModule/components/ChangePass/ChangePassword";
 import { ToastContainer, toast } from "react-toastify";
-
-
-
-
+import ProtectedRoute from "./Modules/SharedModule/components/ProtectedRoute/ProtectedRoute";
+import EditCourse from "./Modules/Courses/components/EditCourse/EditCourse";
 
 const App = () => {
   const routes = createBrowserRouter([
     {
       path: "/",
-      element: <AuthLayout/>,
+      element: <AuthLayout />,
       children: [
         {
           path: "",
-          element: <Login/>,
+          element: <Login />,
         },
         { path: "register", element: <Register /> },
         { path: "resetpassword", element: <ResetPassword /> },
         { path: "forgetpassword", element: <ForgetPassword /> },
         { path: "changepassword", element: <ChangePassword /> },
-
-
       ],
     },
     {
       path: "/admin",
-      element: <AdminLayout/>,
+      element: (
+        <ProtectedRoute>
+          <AdminLayout />
+        </ProtectedRoute>
+      ),
       children: [
         { path: "courses", element: <Courses /> },
         { path: "add-courses", element: <AddCourses /> },
+        { path: 'edit-course/:id', element: <EditCourse /> },
+
         { path: "dashboard", element: <Dashbaord /> },
       ],
     },
@@ -47,10 +49,8 @@ const App = () => {
   return (
     <div>
       <RouterProvider router={routes} />
-      <ToastContainer/>
-
+      <ToastContainer />
     </div>
-
   );
 };
 

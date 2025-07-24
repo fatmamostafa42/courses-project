@@ -3,10 +3,11 @@ import usePostData from "../../../hooks/usePostData";
 
 const AddCourses = () => {
   const { register, onSubmit, handleSubmit } = usePostData(
-    "https://e-commerce-api-kmhw.vercel.app/api/products"
+    "https://e-commerce-api-kmhw.vercel.app/api/products",
+    "post"
   );
   return (
-    <form className=" p-6  space-y-4 w-full" onSubmit={handleSubmit(onSubmit)}>
+    <form className="p-6 space-y-4 w-full" onSubmit={handleSubmit(onSubmit)}>
       <h2 className="text-xl font-bold text-gray-800">Add New Course</h2>
       <div>
         <label className="block text-sm font-medium text-gray-700">Title</label>

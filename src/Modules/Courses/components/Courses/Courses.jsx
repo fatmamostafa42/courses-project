@@ -1,98 +1,112 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import useGetData from "../../../hooks/useGetData";
 import { useNavigate } from "react-router-dom";
-import { use } from "react";
+import axios from "axios";
 
 const Courses = () => {
-  const dataWithTabs = [
-    {
-      tab: "FrontEnd",
-      data: [{ title: "javaScript" }, { title: "React" }],
-    },
-    {
-      tab: "BackEnd",
-      data: [{ title: "Express" }, { title: "NodeJs" }],
-    },
-  ];
+  const token = localStorage.getItem("token");
   const navigate = useNavigate();
+  const [id, setId] = useState("");
 
-  const { data } = useGetData("http://localhost:1337/api/courses");
-
+  const { data, loading, error, getAllData } = useGetData(
+    "https://e-commerce-api-kmhw.vercel.app/api/products?page=1"
+  );
 
   const goToAddCourses = () => {
     navigate("/admin/add-courses");
   };
 
+  const deleteCourse = (course) => {
+    axios({
+      method: "delete",
+      baseURL: `https://e-commerce-api-kmhw.vercel.app/api/products/${course._id}`,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    setId(course._id);
+    getAllData();
+  };
+  useEffect(() => {
+    getAllData();
+  }, [id]);
 
-  const [dataShowed,setDataShowed]=useState([])
-
-  const showData = (course) => {
-    console.log(course.tab);
-    const filteredData = dataWithTabs.filter(
-      (courseData) => courseData.tab === course.tab
-    );
-    setDataShowed(filteredData[0].data);
+  const goToEditCourse = (course) => {
+    navigate(`/admin/edit-course/${course._id}`);
   };
 
-  useEffect(()=>{
-    const intialData = dataWithTabs.filter(
-      (courseData) => courseData.tab === "FrontEnd"
-    );
-    console.log(intialData[0].data);
-    setDataShowed(intialData[0].data);
-    
-  },[])
-
-  console.log(data);
-  
+  if (loading) return <p className="p-6">Loading courses...</p>;
+  if (error) return <p className="p-6 text-red-500">Error loading courses.</p>;
 
   return (
-    <div className="overflow-x-auto p-4">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold text-gray-800">Courses</h2>
-        <button
-          onClick={() => goToAddCourses()}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700 transition"
-        >
-          + Add Course
-        </button>
-      </div>
-      {dataWithTabs.map((course, index) => (
-        <div key={index} className="bg-amber-600 flex">
-          <div onClick={() => showData(course)}>{course.tab}</div>
-        </div>
-      ))}
-      <div className="bg-white shadow-lg rounded-xl overflow-hidden">
-        <table className="min-w-full text-sm text-left text-gray-700">
-          <thead className="bg-gray-100 text-xs uppercase text-gray-600">
-            <tr>
-              <th className="px-6 py-3">Name</th>
-              <th className="px-6 py-3">Category</th>
-              <th className="px-6 py-3">Price</th>
-              <th className="px-6 py-3">Stock</th>
-              <th className="px-6 py-3 text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {dataShowed.map((product, index) => (
-              <tr key={index} className="hover:bg-gray-50 transition">
-                <td className="px-6 py-4">{product.title}</td>
-                <td className="px-6 py-4">{product.catgeory}</td>
-                <td className="px-6 py-4">${product.price}</td>
-                <td className="px-6 py-4">{product.stock}</td>
-                <td className="px-6 py-4 text-center space-x-2">
-                  <button className="text-white bg-blue-500 hover:bg-blue-600 px-3 py-1 rounded text-xs">
-                    Edit
-                  </button>
-                  <button className="text-white bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-xs">
-                    Delete
-                  </button>
-                </td>
+    <div className="p-6 bg-gray-50">
+      <button
+        onClick={goToAddCourses}
+        className="mb-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+      >
+        Add Course
+      </button>
+
+      <h1 className="text-2xl font-bold mb-6">Courses Table</h1>
+
+      <div className="bg-white rounded-2xl shadow p-4">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead>
+              <tr className="text-gray-500 text-sm">
+                <th className="py-3 px-6 text-left">Course</th>
+                <th className="py-3 px-6 text-left">Description</th>
+                <th className="py-3 px-6 text-left">Price</th>
+                <th className="py-3 px-6 text-left">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {(Array.isArray(data) ? data : []).map((course, idx) => (
+                <tr key={idx} className="hover:bg-gray-50">
+                  {/* Course Column */}
+                  <td className="py-4 px-6 flex items-center space-x-4">
+                    <img
+                      src={course.image || "https://via.placeholder.com/40"}
+                      alt={course.name || "Course"}
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                    <div>
+                      <p className="font-medium text-gray-900">
+                        {course.title || course.name}
+                      </p>
+                    </div>
+                  </td>
+
+                  {/* Description */}
+                  <td className="py-4 px-6 text-gray-700">
+                    {course.description || "No description"}
+                  </td>
+
+                  {/* Price */}
+                  <td className="py-4 px-6 text-gray-900 font-medium">
+                    ${course.price || "0.00"}
+                  </td>
+
+                  {/* Actions */}
+                  <td className="py-4 px-6 space-x-2">
+                    <button
+                      onClick={() => goToEditCourse(course)}
+                      className="px-3 py-1 bg-yellow-400 text-white rounded hover:bg-yellow-500"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => deleteCourse(course)}
+                      className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

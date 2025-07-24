@@ -33,7 +33,7 @@ const useLogin = () => {
       navigate("/admin/dashboard");
       toastifaction(response.data.msg, "success");
     } catch (e) {
-      console.log(e);
+      toastifaction(e.message, "error");
     }
   };
   return {
