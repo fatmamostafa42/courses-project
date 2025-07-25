@@ -6,7 +6,6 @@ import axios from "axios";
 const Courses = () => {
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
-  const [id, setId] = useState("");
 
   const { data, loading, error, getAllData } = useGetData(
     "https://e-commerce-api-kmhw.vercel.app/api/products?page=1"
@@ -16,20 +15,17 @@ const Courses = () => {
     navigate("/admin/add-courses");
   };
 
-  const deleteCourse = (course) => {
-    axios({
+  const deleteCourse = async (course) => {
+    const response = await axios({
       method: "delete",
       baseURL: `https://e-commerce-api-kmhw.vercel.app/api/products/${course._id}`,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-    setId(course._id);
+
     getAllData();
   };
-  useEffect(() => {
-    getAllData();
-  }, [id]);
 
   const goToEditCourse = (course) => {
     navigate(`/admin/edit-course/${course._id}`);
