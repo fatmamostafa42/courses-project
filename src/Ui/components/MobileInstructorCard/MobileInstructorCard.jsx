@@ -1,0 +1,52 @@
+import React from "react";
+import Badge from "../Badge/Badge";
+import avatarImg from "../../../assets/images/user-avatar.jpg";
+
+const MobileInstructorCard = ({ instructor }) => (
+  <div className="lg:hidden bg-white shadow-sm rounded-2xl p-5 border border-gray-200 space-y-3">
+    <div className="flex items-center gap-4">
+      <img
+        src={instructor.avatar || avatarImg}
+        alt={instructor.name}
+        className="w-14 h-14 rounded-full"
+      />
+      <div>
+        <p className="text-lg font-semibold text-gray-800">{instructor.name}</p>
+        <p className="text-sm text-gray-500">{instructor.email}</p>
+      </div>
+    </div>
+
+    <p className="text-sm">
+      <strong>Role:</strong> {instructor.role}
+    </p>
+
+    <div>
+      <p className="text-sm font-medium text-gray-700 mb-1">Courses:</p>
+      <div className="flex flex-wrap gap-2">
+        {instructor.courses.map((c, i) => (
+          <Badge key={i}>{c}</Badge>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <p className="text-sm font-medium text-gray-700 mb-1">Status:</p>
+      <Badge
+        color={
+          instructor.status === "Active"
+            ? "bg-green-100 text-green-800"
+            : "bg-red-100 text-red-800"
+        }
+      >
+        {instructor.status}
+      </Badge>
+    </div>
+
+    <div className="flex gap-4 pt-2">
+      <button className="text-blue-600 font-semibold">View</button>
+      <button className="text-red-600 font-semibold">Remove</button>
+    </div>
+  </div>
+);
+
+export default MobileInstructorCard;
