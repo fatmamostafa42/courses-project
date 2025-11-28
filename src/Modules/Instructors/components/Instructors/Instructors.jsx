@@ -2,27 +2,33 @@ import React from "react";
 import Th from "../../../../Ui/components/Th/Th";
 import InstructorRow from "../../../../Ui/components/InstructorRow/InstructorRow";
 import MobileInstructorCard from "../../../../Ui/components/MobileInstructorCard/MobileInstructorCard";
+import useInstructor from "../../../hooks/useInstructor";
+import Spinner from "../../../../Ui/components/Spinner/Spinner";
 
 const Instructors = () => {
-  const instructors = [
-    {
-      name: "Sara Lee",
-      email: "sara.lee@example.com",
-      avatar: "",
-      role: "Senior Lecturer",
-      courses: ["JavaScript Basics", "Advanced React", "Node.js"],
-      status: "Active",
-    },
-    {
-      name: "Ahmed Khaled",
-      email: "ahmed.khaled@example.com",
-      avatar: "https://i.pravatar.cc/150?img=33",
-      role: "Course Instructor",
-      courses: ["HTML5", "CSS3"],
-      status: "Inactive",
-    },
-  ];
-
+  // const instructors = [
+  //   {
+  //     name: "Sara Lee",
+  //     email: "sara.lee@example.com",
+  //     avatar: "",
+  //     role: "Senior Lecturer",
+  //     courses: ["JavaScript Basics", "Advanced React", "Node.js"],
+  //     status: "Active",
+  //   },
+  //   {
+  //     name: "Ahmed Khaled",
+  //     email: "ahmed.khaled@example.com",
+  //     avatar: "https://i.pravatar.cc/150?img=33",
+  //     role: "Course Instructor",
+  //     courses: ["HTML5", "CSS3"],
+  //     status: "Inactive",
+  //   },
+  // ];
+  const { instructors, loading, error } = useInstructor(
+    "https://e-commerce-api-kmhw.vercel.app/api/products"
+  );
+  if (loading) return <Spinner />
+  if (error) return <p className="text-red-800 m-auto">Error: {error}</p>;
   return (
     <section className="max-w-7xl p-6 space-y-6 bg-gray-50">
       <header>
@@ -34,8 +40,8 @@ const Instructors = () => {
 
       {/* Mobile Cards */}
       <div className="lg:hidden space-y-4">
-        {instructors.map((inst, idx) => (
-          <MobileInstructorCard key={idx} instructor={inst} />
+        {instructors.map((instructor, i) => (
+          <MobileInstructorCard key={i} instructor={instructor} />
         ))}
       </div>
 
@@ -52,8 +58,8 @@ const Instructors = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
-            {instructors.map((inst, idx) => (
-              <InstructorRow key={idx} instructor={inst} />
+            {instructors.map((instructor, i) => (
+              <InstructorRow key={i} instructor={instructor} />
             ))}
           </tbody>
         </table>

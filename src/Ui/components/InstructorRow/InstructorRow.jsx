@@ -5,21 +5,21 @@ const InstructorRow = ({ instructor }) => (
   <tr className="hover:bg-gray-50 transition">
     <td className="px-6 py-4 flex items-center gap-3">
       <img
-        src={instructor.avatar || avatarImg}
-        alt={instructor.name}
+        src={instructor.imageUrl[0] || avatarImg}
+        alt={instructor.title}
         className="w-10 h-10 rounded-full"
       />
       <div>
-        <p className="font-medium text-gray-900">{instructor.name}</p>
-        <p className="text-sm text-gray-500">{instructor.email}</p>
+        <p className="font-medium text-gray-900">{instructor.title}</p>
+        <p className="text-sm text-gray-500">{instructor.title + "@mail.com"}</p>
       </div>
     </td>
 
-    <td className="px-6 py-4 text-gray-800 font-medium text-sm">{instructor.role}</td>
+    <td className="px-6 py-4 text-gray-800 font-medium text-sm">{instructor.category}</td>
 
     <td className="px-6 py-4">
       <div className="flex flex-wrap gap-2">
-        {instructor.courses.map((c, i) => (
+        {instructor.color.map((c, i) => (
           <Badge key={i}>{c}</Badge>
         ))}
       </div>
@@ -28,12 +28,12 @@ const InstructorRow = ({ instructor }) => (
     <td className="px-6 py-4">
       <Badge
         color={
-          instructor.status === "Active"
+          instructor.isActive
             ? "bg-green-100 text-green-800"
             : "bg-red-100 text-red-800"
         }
       >
-        {instructor.status}
+        {instructor.isActive ? "Active" : "Inactive"}
       </Badge>
     </td>
 
