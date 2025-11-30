@@ -2,7 +2,7 @@ import React from "react";
 import Badge from "../Badge/Badge";
 import avatarImg from "../../../assets/images/user-avatar.jpg";
 
-const MobileInstructorCard = ({ instructor }) => (
+const MobileInstructorCard = ({ instructor, onDelete }) => (
   <div className="lg:hidden bg-white shadow-sm rounded-2xl p-5 border border-gray-200 space-y-3">
     <div className="flex items-center gap-4">
       <img
@@ -43,8 +43,8 @@ const MobileInstructorCard = ({ instructor }) => (
     </div>
 
     <div className="flex gap-4 pt-2">
-      <button className="text-blue-600 font-semibold">View</button>
-      <button className="text-red-600 font-semibold">Remove</button>
+      <button className="text-blue-600 font-semibold cursor-pointer">Edit</button>
+      <button className="text-red-600 font-semibold cursor-pointer" onClick={onDelete}>Delete</button>
     </div>
   </div>
 );
