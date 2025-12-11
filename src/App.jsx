@@ -10,9 +10,10 @@ import AddCourses from "./Modules/Courses/components/AddCourses/AddCourses";
 import ResetPassword from "./Modules/AuthModule/components/ResetPass/ResetPassword";
 import ForgetPassword from "./Modules/AuthModule/components/ForgetPass/ForgetPass";
 import ChangePassword from "./Modules/AuthModule/components/ChangePass/ChangePassword";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import ProtectedRoute from "./Modules/SharedModule/components/ProtectedRoute/ProtectedRoute";
 import EditCourse from "./Modules/Courses/components/EditCourse/EditCourse";
+import Instructors from "./Modules/Instructors/components/Instructors/Instructors";
 
 const App = () => {
   const routes = createBrowserRouter([
@@ -41,6 +42,8 @@ const App = () => {
         { path: "courses", element: <Courses /> },
         { path: "add-courses", element: <AddCourses /> },
         { path: 'edit-course/:id', element: <EditCourse /> },
+
+        { path: "instructors", element: <Instructors /> },
 
         { path: "dashboard", element: <Dashbaord /> },
       ],
