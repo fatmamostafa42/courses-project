@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const SideBar = ({ isOpen, onClose }) => {
   return (
@@ -27,12 +28,12 @@ const SideBar = ({ isOpen, onClose }) => {
         >
           My Courses
         </a>
-        <a
-          href="#"
+        <Link
+          to="/admin/instructors"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
         >
           Instructors
-        </a>
+        </Link>
         <a
           href="#"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
