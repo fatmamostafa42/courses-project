@@ -1,7 +1,8 @@
 import { useState } from "react";
+import * as React from "react";
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState<"instructors" | "students">(
+  const [activeTab, setActiveTab] = useState(
     "instructors",
   );
 

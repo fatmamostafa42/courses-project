@@ -1,3 +1,5 @@
+import * as React from "react";
+
 export default function Footer() {
   return (
     <footer className="bg-foreground text-primary-foreground py-16 md:py-24">

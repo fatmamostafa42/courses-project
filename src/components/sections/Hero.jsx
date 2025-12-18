@@ -1,3 +1,5 @@
+import * as React from "react";
+
 export default function Hero() {
   return (
     <section className="bg-gradient-to-b from-primary/5 to-white py-12 md:py-20">

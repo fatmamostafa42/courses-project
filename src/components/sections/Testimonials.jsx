@@ -1,3 +1,5 @@
+import * as React from "react";
+
 export default function Testimonials() {
   return (
     <section className="py-16 md:py-24 bg-primary/5">

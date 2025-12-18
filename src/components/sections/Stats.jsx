@@ -1,3 +1,5 @@
+import * as React from "react";
+
 export default function Stats() {
   const stats = [
     { number: "15K+", label: "Students", icon: "👥" },
