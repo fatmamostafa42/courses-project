@@ -30,6 +30,7 @@ const useRegister = () => {
       toastifiaction("Registered successfully!","success");
       navigate("/");
       console.log(response.data);
+      let name = localStorage.setItem("name",response.data.name )
 
       
     } catch (e) {

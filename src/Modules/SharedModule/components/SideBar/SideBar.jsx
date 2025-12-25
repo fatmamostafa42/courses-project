@@ -16,30 +16,32 @@ const SideBar = ({ isOpen, onClose }) => {
       </div>
       <h2 className="text-xl font-bold mb-4 hidden md:block">Courses</h2>
       <nav className="space-y-2">
-        <a
-          href="#"
+        <Link
+          to="/admin/dashboard"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
         >
-          Home
-        </a>
-        <a
-          href="/admin/courses"
+          Dashboard
+        </Link>
+        <Link
+          to="/admin/courses"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
         >
-          My Courses
-        </a>
+          Courses
+        </Link> 
+
         <Link
           to="/admin/instructors"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
         >
           Instructors
         </Link>
-        <a
+
+        <Link
           href="#"
           className="block px-2 py-1 text-gray-700 hover:bg-gray-200 rounded"
         >
           Settings
-        </a>
+        </Link>
       </nav>
     </div>
   );

@@ -7,7 +7,7 @@ const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <div>
-      <div className="flex min-h-screen bg-gray-100">
+      <div className="flex min-h-screen ">
         <SideBar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="flex flex-col flex-1 overflow-hidden z-100">
           <Header onMenuClick={() => setSidebarOpen(true)} />
