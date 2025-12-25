@@ -1,11 +1,12 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import InputCourse from "../../../../Ui/components/InputCourse/InputCourse";
 import { useForm } from "react-hook-form";
 
 function EditCourse() {
   const [singleCourse, setSingleCourse] = useState({});
+  const Navigate = useNavigate()
 
   const { id } = useParams();
 
@@ -54,6 +55,7 @@ function EditCourse() {
           },
         }
       );
+      Navigate("/admin/courses")
     } catch (error) {
       console.log(error);
     }
@@ -76,7 +78,7 @@ function EditCourse() {
             <InputCourse
               id={singleCourse.title}
               type={"text"}
-              placeholder={singleCourse.title}
+           defaultValue={singleCourse.title}
               {...register("title")}
             />
           </div>
@@ -86,7 +88,7 @@ function EditCourse() {
             <InputCourse
               id={singleCourse.price}
               type={"text"}
-              placeholder={singleCourse.price}
+             defaultValue={singleCourse.price}
               {...register("price")}
             />
           </div>
@@ -96,7 +98,7 @@ function EditCourse() {
             <InputCourse
               id={singleCourse.description}
               type={"text"}
-              placeholder={singleCourse.description}
+              defaultValue={singleCourse.description}
               {...register("description")}
             />
           </div>
@@ -106,14 +108,14 @@ function EditCourse() {
             <InputCourse
               id={singleCourse.category}
               type={"text"}
-              placeholder={singleCourse.category}
+              defaultValue={singleCourse.category}
               {...register("category")}
             />
           </div>
 
           <button
             type="submit"
-            className="w-50 mt-6 bg-gray-900 hover:bg-gray-800 text-white py-2 rounded-lg font-medium transition duration-200"
+            className="w-50 mt-6 bg-gray-900 hover:bg-gray-800 text-white py-2 rounded-lg font-medium transition duration-200 hover: cursor-pointer"
           >
             Update Course
           </button>

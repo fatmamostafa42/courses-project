@@ -3,6 +3,7 @@ import axios from "axios";
 import InputCourse from "../../../../Ui/components/InputCourse/InputCourse";
 import Textarea from "../../../../Ui/components/Textarea/Textarea";
 import { useForm } from "react-hook-form";
+import toastifiaction from "../../../../utils/tostifiaction"
 
 function AddCourse({ getAllCourses }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,6 +44,8 @@ function AddCourse({ getAllCourses }) {
       );
 
       console.log(response?.data);
+      setIsOpen(false)
+      toastifiaction("New Course has been added successfully", "success" )
       getAllCourses()
     } catch (error) {
       console.log(error);
