@@ -6,44 +6,38 @@ import { useForm } from "react-hook-form";
 
 function AddCourse({ getAllCourses }) {
   const [isOpen, setIsOpen] = useState(false);
-
-  let token = localStorage.getItem("token")
-
+  let token = localStorage.getItem("token");
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
 
-  const addCourse = async (
-   { title,
-    price,
-    description,
-    category,
-    }
-  ) => {
+  const addCourse = async ({ title, price, description, category }) => {
     try {
       const response = await axios.post(
         "https://e-commerce-api-kmhw.vercel.app/api/products",
-        { 
+        {
           title: title,
           price: price,
           description: description,
           category: category,
-          imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTVPxd_Lvz0h7X-r83t35ySydHW2inO6zFkg&s",
+          imageUrl:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTVPxd_Lvz0h7X-r83t35ySydHW2inO6zFkg&s",
           color: [],
-          
         },
         {
           headers: {
-            Authorization:`Bearer ${token}`,
+            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
         }
       );
 
       console.log(response?.data);
-      getAllCourses()
+      setIsOpen(false);
+
+      getAllCourses();
     } catch (error) {
       console.log(error);
     }
@@ -56,7 +50,6 @@ function AddCourse({ getAllCourses }) {
         type="button"
         className="block text-white bg-stone-700 hover:bg-stone-800 cursor-pointer
                   rounded-lg text-sm px-5 py-2.5 text-center"
-               
       >
         + Add Course
       </button>
@@ -69,7 +62,7 @@ function AddCourse({ getAllCourses }) {
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative p-4 w-full max-w-md max-h-full"
->
+          >
             <div className="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
               {/* Header */}
               <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-gray-200 dark:border-gray-600">
@@ -153,7 +146,6 @@ function AddCourse({ getAllCourses }) {
               </div>
             </div>
           </div>
-
         </div>
       )}
     </div>
