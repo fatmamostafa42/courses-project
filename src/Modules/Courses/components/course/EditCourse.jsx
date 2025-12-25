@@ -84,16 +84,6 @@ function EditCourse() {
           </div>
 
           <div>
-            <label htmlFor={singleCourse.price}>Course Price:</label>
-            <InputCourse
-              id={singleCourse.price}
-              type={"text"}
-             defaultValue={singleCourse.price}
-              {...register("price")}
-            />
-          </div>
-
-          <div>
             <label htmlFor={singleCourse.description}>Course Description:</label>
             <InputCourse
               id={singleCourse.description}
